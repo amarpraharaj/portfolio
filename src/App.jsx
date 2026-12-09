@@ -1,10 +1,11 @@
 import "./App.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   BriefcaseBusiness,
   Code2,
+  Copy,
   Database,
   Download,
   GraduationCap,
@@ -50,7 +51,7 @@ const projects = [
     description: "A task-management app with registration, login, JWT authentication, and task workflows.",
     stack: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT"],
     live: "https://task-manager-five-orcin-75.vercel.app/",
-    source: github,
+    source: "https://github.com/amarpraharaj/task-manager",
     visual: "tasks",
   },
   {
@@ -61,7 +62,7 @@ const projects = [
     description: "A browser-based editor with formatting, autosave, PDF export, printing, and dark mode.",
     stack: ["HTML", "CSS", "JavaScript"],
     live: "https://rich-text-editor-pearl-rho.vercel.app/",
-    source: github,
+    source: "https://github.com/amarpraharaj/rich-text-editor",
     visual: "editor",
   },
 ];
@@ -69,6 +70,8 @@ const projects = [
 function App() {
   const reduceMotion = useReducedMotion();
   const [role, setRole] = useState(roles[0]);
+  const [copyStatus, setCopyStatus] = useState("");
+  const copyTimer = useRef();
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem("amar-portfolio-theme") === "light" ? "light" : "dark";
@@ -117,8 +120,21 @@ function App() {
     return () => window.clearTimeout(timerId);
   }, [reduceMotion]);
 
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
+
   const displayedRole = reduceMotion ? roles[0] : role;
   const toggleTheme = () => setTheme((current) => current === "dark" ? "light" : "dark");
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopyStatus("Copied!");
+    } catch {
+      setCopyStatus("Unable to copy email.");
+    }
+
+    window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopyStatus(""), 2200);
+  };
 
   return (
     <main className="bento-page">
@@ -128,10 +144,10 @@ function App() {
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
           <a href="#education">Education</a>
           <a href="#contact">Contact</a>
         </nav>
-        <span className="header-location"><MapPin size={14} aria-hidden="true" /> Bhubaneswar, Odisha</span>
         <ThemeToggle theme={theme} onToggle={toggleTheme} />
       </header>
 
@@ -160,6 +176,7 @@ function App() {
           <aside className="profile-focus" aria-label="Current study and technology focus">
             <span className="eyebrow">CURRENT FOCUS</span>
             <h2>Building across<br />the stack.</h2>
+            <p>Creating reliable experiences from interface to API.</p>
             <span className="focus-label">TOOLS IN MY PROJECTS</span>
             <ul className="focus-stack">
               {["React", "TypeScript", "Node.js", "Express", "MongoDB"].map((item) => <li key={item}>{item}</li>)}
@@ -197,15 +214,27 @@ function App() {
           </div>
         </section>
 
+        <section className="bento-card experience-card" id="experience" aria-labelledby="experience-title">
+          <CardHeader eyebrow="PROFESSIONAL EXPERIENCE" title="Experience" id="experience-title" />
+          <article className="education-entry experience-entry">
+            <span className="education-icon"><BriefcaseBusiness size={16} aria-hidden="true" /></span>
+            <div><h3>Web Development Intern</h3><p>Hands-on internship experience building and improving web projects.</p></div>
+          </article>
+        </section>
+
         <section className="bento-card contact-card" id="contact" aria-labelledby="contact-title">
           <div><span className="eyebrow">GET IN TOUCH</span><h2 id="contact-title">Let’s connect.</h2></div>
-          <a className="contact-email" href={`mailto:${email}`}><Mail size={17} aria-hidden="true" /><span>{email}</span><ArrowUpRight size={15} aria-hidden="true" /></a>
+          <div className="contact-actions">
+            <a className="contact-email" href={`mailto:${email}`}><Mail size={17} aria-hidden="true" /><span>{email}</span><ArrowUpRight size={15} aria-hidden="true" /></a>
+            <button className="contact-copy" type="button" onClick={copyEmail}><Copy size={14} aria-hidden="true" /> Copy Email</button>
+          </div>
           <div className="contact-socials"><ExternalLink href={github} label="GitHub profile"><GithubMark /> GitHub <ArrowUpRight size={13} aria-hidden="true" /></ExternalLink><ExternalLink href={linkedin} label="LinkedIn profile"><LinkedInMark /> LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></ExternalLink></div>
           <span className="contact-mark" aria-hidden="true">AP<span>.</span></span>
         </section>
       </div>
 
       <footer className="page-footer"><span>© 2026 Amar Anurag Praharaj</span><a href="#top">Back to top ↑</a></footer>
+      {copyStatus && <div className="copy-status" role="status" aria-live="polite">{copyStatus}</div>}
     </main>
   );
 }
