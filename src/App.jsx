@@ -11,9 +11,11 @@ import {
   GraduationCap,
   Mail,
   MapPin,
+  Menu,
   Moon,
   Sun,
   Wrench,
+  X,
 } from "lucide-react";
 
 const email = "amarpraharaj283@gmail.com";
@@ -72,6 +74,8 @@ function App() {
   const [role, setRole] = useState(roles[0]);
   const [copyStatus, setCopyStatus] = useState("");
   const copyTimer = useRef();
+  const mobileMenuButtonRef = useRef(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem("amar-portfolio-theme") === "light" ? "light" : "dark";
@@ -122,6 +126,20 @@ function App() {
 
   useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        mobileMenuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [mobileMenuOpen]);
+
   const displayedRole = reduceMotion ? roles[0] : role;
   const toggleTheme = () => setTheme((current) => current === "dark" ? "light" : "dark");
   const copyEmail = async () => {
@@ -140,13 +158,24 @@ function App() {
     <main className="bento-page">
       <header className="page-header">
         <a className="site-mark" href="#top" aria-label="Amar Praharaj, home"><span>AP</span><span className="mark-dot" /></a>
-        <nav className="site-nav" aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Experience</a>
-          <a href="#education">Education</a>
-          <a href="#contact">Contact</a>
+        <button
+          ref={mobileMenuButtonRef}
+          className="mobile-menu-toggle"
+          type="button"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
+        >
+          {mobileMenuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+        </button>
+        <nav id="primary-navigation" className={`site-nav${mobileMenuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+          <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
+          <a href="#projects" onClick={() => setMobileMenuOpen(false)}>Projects</a>
+          <a href="#skills" onClick={() => setMobileMenuOpen(false)}>Skills</a>
+          <a href="#experience" onClick={() => setMobileMenuOpen(false)}>Experience</a>
+          <a href="#education" onClick={() => setMobileMenuOpen(false)}>Education</a>
+          <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
         </nav>
         <ThemeToggle theme={theme} onToggle={toggleTheme} />
       </header>
