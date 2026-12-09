@@ -140,7 +140,7 @@ function App() {
           <div className="profile-main">
             <div className="profile-topline"><span className="availability-dot" /> OPEN TO JUNIOR ROLES</div>
             <div className="profile-intro">
-              <img className="photo-placeholder" src="./profile.jpeg" alt="Amar Anurag Praharaj" width="96" height="96" />
+              <img className="photo-placeholder" src="./profile.jpeg" alt="Amar Anurag Praharaj" width="1280" height="1600" />
               <div className="profile-heading">
                 <h1 id="profile-name">Amar Anurag<br />Praharaj</h1>
                 <p className="role-line" aria-label={displayedRole}><span aria-hidden="true">{displayedRole}</span><span className="type-cursor" aria-hidden="true">|</span></p>

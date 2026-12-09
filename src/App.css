@@ -109,20 +109,21 @@
   margin-top: 21px;
 }
 .photo-placeholder {
-  width: 96px;
-  height: 96px;
-  flex: 0 0 96px;
+  width: 84px;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  flex: 0 0 84px;
   display: grid;
   place-items: center;
   border: 1px solid #55716f;
-  border-radius: 50%;
+  border-radius: 12px;
   background: var(--inset);
   color: var(--teal);
   font-size: 21px;
   font-weight: 600;
   letter-spacing: 0.05em;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 25%;
 }
 .profile-heading {
   min-width: 0;
@@ -913,7 +914,6 @@
   }
   .photo-placeholder {
     width: 64px;
-    height: 64px;
     flex-basis: 64px;
     font-size: 18px;
   }
